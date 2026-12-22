@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { StructuredData } from "./structured-data";
 import { DeferredAnalytics } from "@/components/deferred-analytics";
@@ -55,8 +55,9 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  themeColor: "#2563eb",
 };
+
+export const viewport: Viewport = { themeColor: "#2563eb" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

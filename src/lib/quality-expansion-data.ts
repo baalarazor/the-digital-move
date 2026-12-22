@@ -20,7 +20,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Browser/device matrix, risk-based scenarios, reproducible defect reports with screenshots/traces, retest summary and remaining risks.",
     "approach": "Agree target browsers and personas → exercise end-to-end flows and edge states → verify agreed fixes.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Which browsers do you cover?",
@@ -51,7 +51,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Device/OS coverage map, reproduction evidence, lifecycle observations and regression recommendations.",
     "approach": "Select devices from usage data → validate critical tasks and adverse conditions → document device-specific findings.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Real devices or emulators?",
@@ -82,7 +82,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Session notes/charters, prioritized reproducible issues, affected flow and environment, retest evidence.",
     "approach": "Identify priority flows → use time-boxed charters → document observed behavior and impact.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Do we need written test cases?",
@@ -114,7 +114,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Agreed automated suite and source, architecture notes, execution instructions, coverage map, pipeline integration or plan, maintenance guidance.",
     "approach": "Audit current suite → select stable risk-based scenarios → implement reviewable code → observe reliability and hand off.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Will you replace our framework?",
@@ -147,7 +147,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "API scenario collection or automated checks, interface risk matrix, integration defect evidence, test-data and environment notes.",
     "approach": "Map service boundaries → exercise positive, negative and asynchronous transitions → validate expected persistence and outcomes.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Can you test event-driven systems?",
@@ -178,7 +178,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Workload assumptions, scripts, metric report with percentiles, bottleneck observations and next-step recommendations.",
     "approach": "Agree workload, limits and safe environment → establish baseline → execute bounded runs → compare and report.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Can you stress-test production?",
@@ -210,7 +210,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Findings linked to applicable criteria where supported, reproduction instructions, priority and remediation guidance.",
     "approach": "Select representative journeys → automated and manual checks → validate agreed improvements.",
-    "scope": "Confirm competency and access to assistive technology before publication; do not claim formal conformance or certification.",
+    "limitation": "Accessibility reviews cover agreed user journeys and available assistive technologies. Formal WCAG certification and legal compliance opinions are outside this service.",
     "faqs": [
       {
         "question": "Does this certify WCAG or legal compliance?",
@@ -241,7 +241,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Authorized scope, reproducible risk observations, severity rationale and remediation/retest notes.",
     "approach": "Obtain permission and boundaries → use safe test data and agreed scenarios → report findings privately.",
-    "scope": "No unsupported penetration-testing or compliance claims; never encourage unauthorized testing.",
+    "limitation": "Testing is limited to agreed application behavior and authorized environments. Penetration testing and formal security certification require a separate specialist engagement.",
     "faqs": [
       {
         "question": "Is this a penetration test?",
@@ -272,7 +272,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Prioritized regression pack, run evidence, verified failures, limitations and recommendations.",
     "approach": "Understand release delta → select relevant checks → run/retest → share unresolved risks.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Can you guarantee no defects?",
@@ -304,7 +304,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Evaluation scenarios, rubric, representative dataset if agreed, run evidence, failure taxonomy and recommendations.",
     "approach": "Define product expectations → assemble representative and adversarial scenarios within scope → evaluate multiple outputs → review failures.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "How do you handle non-deterministic answers?",
@@ -335,7 +335,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Versioned evaluation specification and cases, baseline/comparison report, reviewed failure examples, limitations and next steps.",
     "approach": "Establish rubric and representative dataset → run baseline and candidate configurations → review disagreement and report distributions.",
-    "scope": "Avoid inventing benchmark scores or claiming formal model safety certification.",
+    "limitation": "Evaluation findings describe the agreed prompts, criteria and sample data. They are not a model safety certification or a universal benchmark.",
     "faqs": [
       {
         "question": "Can you guarantee responses will always be accurate?",
@@ -367,7 +367,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Agreed discovery map, reviewed scenarios, permitted execution evidence, reproducible confirmed findings, limitations and follow-up.",
     "approach": "Understand product context → discover features and dependencies → identify prioritized test scenarios → run permitted checks in staging → independently verify findings → report evidence and gaps.",
-    "scope": "Market this as an AI-assisted/agentic pilot service until operational capability is demonstrated. Do not advertise a clone of Qualyn or imply a production-ready standalone product.",
+    "limitation": "This is a supervised pilot scoped around your product and approved test environment. Any wider rollout depends on the pilot findings and agreed safeguards.",
     "faqs": [
       {
         "question": "Will agents replace QA engineers?",
@@ -399,7 +399,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Scenario and expected-state definitions, reviewed action traces, outcome and failure analysis, regression candidates.",
     "approach": "Define permitted tools/actions → prepare synthetic task environments → inspect state and outcomes → repeat and review failures.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "How do you prevent unwanted actions during testing?",
@@ -431,7 +431,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Scoped launch-risk assessment, reproducible bug list, prioritized fixes, coverage gaps and suggested regression checks.",
     "approach": "Agree intended product behavior and safe access → test critical and negative scenarios → document findings and retest scope.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Do we need an engineering team or specification?",
@@ -462,7 +462,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Current-state assessment, prioritized roadmap, test strategy, responsibilities and proposed measures.",
     "approach": "Assess actual release practice → define lean quality process → pilot with the team → revise and hand off.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Can you help a startup without QA?",
@@ -493,7 +493,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Agreed working cadence, quality priorities, review notes, decision support and progress evidence.",
     "approach": "Define responsibilities and time allocation → align priorities with engineering → work in existing tools and report.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Does this replace an internal QA manager?",
@@ -524,7 +524,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Written scope, agreed capacity and cadence, issue and test evidence in agreed tools, maintained documentation and handover.",
     "approach": "Confirm capability and availability → define outcomes → integrate into team workflows → review progress.",
-    "scope": "Do not advertise an existing large team or guaranteed headcount without proof.",
+    "limitation": "Capacity, responsibilities and handover are agreed before an ongoing engagement begins.",
     "faqs": [
       {
         "question": "Can you provide several engineers immediately?",
@@ -556,7 +556,7 @@ export const services: QaEntry[] = [
     ],
     "deliverables": "Pipeline changes or documented plan, check definitions, reporting artifacts, failure guidance and maintenance instructions.",
     "approach": "Audit current pipeline → select high-value checks → integrate in approved branches/environments → validate failure and pass behavior.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Will QA checks block every release?",
@@ -589,7 +589,7 @@ export const industries: QaEntry[] = [
       "Transaction visibility and integration contracts."
     ],
     "deliverables": "Critical transaction coverage map, reproducible defect evidence with test data, residual risk and regression recommendation.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Can you test live payments?",
@@ -620,7 +620,7 @@ export const industries: QaEntry[] = [
       "Agreed performance workloads."
     ],
     "deliverables": "Customer-journey matrix, severity-based findings, prioritized regression scope and retest notes.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Can you test during a promotion launch?",
@@ -651,7 +651,7 @@ export const industries: QaEntry[] = [
       "Payment and order consistency."
     ],
     "deliverables": "Merchant and customer scenario coverage, observed integration failures, device matrix and release risks.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Can you guarantee app marketplace approval?",
@@ -682,7 +682,7 @@ export const industries: QaEntry[] = [
       "Automation and pipeline feedback."
     ],
     "deliverables": "Risk-based workflow map, issue evidence, regression candidate list and quality recommendations.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Can you test complex role hierarchies?",
@@ -713,7 +713,7 @@ export const industries: QaEntry[] = [
       "Model regression and cost/latency where available."
     ],
     "deliverables": "Evaluation criteria, test cases, documented observations and comparison report with limitations.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Can you test AI with deterministic assertions alone?",
@@ -744,7 +744,7 @@ export const industries: QaEntry[] = [
       "Permissions and operational integrations."
     ],
     "deliverables": "User-role scenario matrix, workflow findings, high-priority regression candidates and retest summary.",
-    "scope": "",
+    "limitation": "",
     "faqs": [
       {
         "question": "Can you test booking availability under concurrent use?",
@@ -775,7 +775,7 @@ export const industries: QaEntry[] = [
       "Documented evidence using permitted synthetic or redacted data."
     ],
     "deliverables": "Agreed non-clinical software coverage, private findings and retest evidence, limitations and escalation points.",
-    "scope": "Proposed offering; owner confirms capability and appropriate safeguards. Do not claim clinical or healthcare regulatory experience/certification not established.",
+    "limitation": "Testing can cover agreed software workflows with suitable access and test data. Clinical validation and regulated medical-device certification are outside this service.",
     "faqs": [
       {
         "question": "Do you certify medical devices?",
@@ -806,7 +806,7 @@ export const industries: QaEntry[] = [
       "Visual/report consistency and role access."
     ],
     "deliverables": "Validation cases, data discrepancies, reconciliation examples and recommendations, with limitations clearly noted.",
-    "scope": "Validate actual expertise and data/platform access before promising complex pipeline engineering.",
+    "limitation": "The assessment is scoped to the data, platforms and access available. Pipeline engineering or remediation can be agreed separately.",
     "faqs": [
       {
         "question": "Do you need access to production data?",
@@ -861,9 +861,9 @@ export const evidence: QaEntry[] = [
     "name": "Exploring supervised AI-assisted test discovery",
     "headline": "Exploring supervised AI-assisted test discovery",
     "intro": "A proposed technical demonstration of supervised AI-assisted feature discovery, scenario design, controlled execution and evidence review.",
-    "label": "Technical demonstration / prototype (not a commercial engagement)",
+    "label": "Proposed technical demonstration",
     "challenge": "Rapid changes make it difficult to keep knowledge of features, risks and candidate scenarios current.",
-    "approach": "Independently owned sample app and synthetic requirements; discovery agent maps feature evidence; candidate scenario generator groups risk-based checks; controlled test runner executes chosen checks; a human reproduces findings before reporting.",
+    "approach": "A pilot would use a sample application and synthetic requirements. An agent would map features and suggest risk-based scenarios, then run only approved checks. A QA engineer would review the evidence and reproduce findings before reporting them.",
     "lessons": "A discovery signal is not proof of correct behavior, and unverified agent observations are not confirmed defects.",
     "kind": "Proposed technical workflow",
     "faqs": []

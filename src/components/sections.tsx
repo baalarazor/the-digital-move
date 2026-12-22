@@ -20,6 +20,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 
@@ -989,6 +990,8 @@ export function ContactSection({ locale }: LocaleProps) {
 }
 
 export function FooterSection({ locale }: LocaleProps) {
+  const isQaRoute = usePathname()?.includes("/quality-engineering");
+  const contactHref = isQaRoute ? "#qa-consultation" : locale === "de" ? "/#contact" : "/quality-engineering#qa-consultation";
   return (
     <footer className="border-t border-slate-200 bg-slate-50 px-5 pb-36 pt-12 text-slate-700 sm:px-8 lg:px-10">
       <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
@@ -1000,8 +1003,9 @@ export function FooterSection({ locale }: LocaleProps) {
         <nav aria-label="Footer" className="grid grid-cols-2 content-start gap-x-6 gap-y-4 text-sm font-medium sm:text-base">
           <Link href="/quality-engineering" className="hover:text-blue-700">Quality Engineering</Link>
           <Link href="/services" className="hover:text-blue-700">{locale === "de" ? "Leistungen" : "Services"}</Link>
-          <Link href={locale === "de" ? "/#contact" : "/quality-engineering#qa-consultation"} className="hover:text-blue-700">{locale === "de" ? "Kontakt" : "Discuss QA"}</Link>
-          <a href="https://www.linkedin.com/company/135328133/" target="_blank" rel="noreferrer" className="hover:text-blue-700">LinkedIn</a>
+          <Link href={contactHref} className="hover:text-blue-700">{locale === "de" ? "Kontakt" : "Discuss QA"}</Link>
+          <a href="https://www.linkedin.com/in/baala-murugan/" target="_blank" rel="noreferrer" className="hover:text-blue-700">LinkedIn</a>
+          <a href="https://github.com/baalarazor" target="_blank" rel="noreferrer" className="hover:text-blue-700">GitHub</a>
         </nav>
       </div>
       <div className="mx-auto mt-10 flex max-w-7xl flex-wrap gap-x-6 gap-y-3 border-t border-slate-200 pt-6 text-sm text-slate-600">

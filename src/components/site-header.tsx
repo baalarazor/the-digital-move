@@ -38,6 +38,13 @@ export function SiteHeader({ locale, setLocale }: SiteHeaderProps) {
     setLocale(nextLocale);
 
     const currentPath = pathname ?? "/";
+    if (currentPath.startsWith("/quality-engineering") && nextLocale === "de") {
+      const legacySlug = currentPath.match(/^\/quality-engineering\/([^/]+)$/)?.[1];
+      const isLegacyService = legacySlug && !["services", "industries", "case-studies", "engagement-models"].includes(legacySlug);
+      router.push(isLegacyService ? `/de/quality-engineering/${legacySlug}` : "/de/quality-engineering");
+      return;
+    }
+
     if (currentPath === "/tattoo-artist-websites") {
       router.push(nextLocale === "de" ? "/de/tattoo-artist-websites" : "/tattoo-artist-websites");
       return;
@@ -97,11 +104,14 @@ export function SiteHeader({ locale, setLocale }: SiteHeaderProps) {
         { label: "Founder Initiative", href: "/website-plans" },
         { label: "Contact", href: "/contact" },
       ];
+  const isQaRoute = pathname?.startsWith("/quality-engineering") || pathname?.startsWith("/de/quality-engineering");
+  const primaryCtaHref = isQaRoute ? "#qa-consultation" : "/website-plans#lead-form";
 
   const healthcareLabel = locale === "de" ? "Healthcare Solutions" : "Healthcare Solutions";
   const healthcareOverviewLabel = locale === "de" ? "Overview" : "Overview";
   const moreLabel = locale === "de" ? "Mehr" : "More";
   const engagementLabel = locale === "de" ? "Zusammenarbeit" : "Engage";
+  const desktopMoreItems = [...moreNavItems, ...engagementNavItems, { label: healthcareLabel, href: "/healthcare" }, ...healthcareNavItems];
 
   const DesktopMenu = ({
     label,
@@ -111,11 +121,11 @@ export function SiteHeader({ locale, setLocale }: SiteHeaderProps) {
     items: Array<{ label: string; href: string }>;
   }) => (
     <div className="group relative">
-      <button type="button" className="inline-flex items-center gap-1 transition hover:text-blue-600">
+      <button type="button" aria-haspopup="true" className="inline-flex items-center gap-1 transition hover:text-blue-600">
         {label}
         <ChevronDown className="h-4 w-4" />
       </button>
-      <div className="invisible absolute left-0 top-full z-50 mt-3 w-64 rounded-2xl border border-slate-200 bg-white p-3 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:opacity-100">
+      <div className="invisible absolute right-0 top-full z-50 mt-3 grid max-h-[70vh] w-[28rem] grid-cols-2 gap-1 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
         {items.map((item) => (
           <Link
             key={item.href}
@@ -166,35 +176,13 @@ export function SiteHeader({ locale, setLocale }: SiteHeaderProps) {
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2 sm:px-8 lg:px-10">
         <BrandLogo />
-        <nav className="hidden items-center gap-4 text-sm font-medium text-slate-600 xl:flex">
+        <nav className="hidden items-center gap-4 text-sm font-medium text-slate-600 lg:flex">
           {primaryNavItems.map((item) => (
             <Link key={item.label} href={item.href} className="transition hover:text-blue-600">
               {item.label}
             </Link>
           ))}
-          <DesktopMenu label={moreLabel} items={moreNavItems} />
-          <DesktopMenu label={engagementLabel} items={engagementNavItems} />
-          <div className="group relative">
-            <button type="button" className="inline-flex items-center gap-1 transition hover:text-blue-600">
-              {healthcareLabel}
-              <ChevronDown className="h-4 w-4" />
-            </button>
-            <div className="invisible absolute left-0 top-full z-50 mt-3 w-72 rounded-2xl border border-slate-200 bg-white p-3 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:opacity-100">
-              <Link href="/healthcare" className="block rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-blue-600">
-                {healthcareOverviewLabel}
-              </Link>
-              <div className="my-2 h-px bg-slate-100" />
-              {healthcareNavItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="block rounded-xl px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-50 hover:text-blue-600"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
+          <DesktopMenu label={moreLabel} items={desktopMoreItems} />
         </nav>
         <div className="flex shrink-0 items-center gap-2">
           <div className="flex rounded-full border border-slate-200 bg-white p-1 shadow-sm">
@@ -214,12 +202,12 @@ export function SiteHeader({ locale, setLocale }: SiteHeaderProps) {
           <a href="https://wa.me/491755017453" target="_blank" rel="noreferrer" className="hidden rounded-full border border-emerald-500 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-500/20 2xl:inline-flex">
             WhatsApp
           </a>
-          <Link href={locale === "de" ? "/#contact" : "/quality-engineering#qa-consultation"} className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-blue-600 to-cyan-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl 2xl:inline-flex">
+          <Link href={primaryCtaHref} className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-blue-600 to-cyan-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl xl:inline-flex">
             {locale === "de" ? "Gespräch vereinbaren" : "Start Our Conversation"}
             <ArrowRight className="h-4 w-4" />
           </Link>
           <button
-            className="rounded-full border border-slate-200 p-2 text-slate-700 xl:hidden"
+            className="rounded-full border border-slate-200 p-2 text-slate-700 lg:hidden"
             onClick={() => setMobileMenuOpen((open) => !open)}
             aria-label="Open navigation menu"
           >
@@ -228,7 +216,7 @@ export function SiteHeader({ locale, setLocale }: SiteHeaderProps) {
         </div>
       </div>
       {mobileMenuOpen ? (
-        <div className="border-t border-slate-200 bg-white/95 px-6 py-4 backdrop-blur xl:hidden">
+        <div className="border-t border-slate-200 bg-white/95 px-6 py-4 backdrop-blur lg:hidden">
           <div className="flex flex-col gap-3 text-sm font-medium text-slate-700">
             {primaryNavItems.map((item) => (
               <Link key={item.label} href={item.href} onClick={() => setMobileMenuOpen(false)}>
@@ -256,7 +244,7 @@ export function SiteHeader({ locale, setLocale }: SiteHeaderProps) {
             <a href="https://wa.me/491755017453" target="_blank" rel="noreferrer" onClick={() => setMobileMenuOpen(false)} className="text-emerald-700">
               WhatsApp
             </a>
-            <Link href={locale === "de" ? "/#contact" : "/quality-engineering#qa-consultation"} onClick={() => setMobileMenuOpen(false)} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-600/20">
+            <Link href={primaryCtaHref} onClick={() => setMobileMenuOpen(false)} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-600/20">
               {locale === "de" ? "Gespräch vereinbaren" : "Start Our Conversation"}
               <ArrowRight className="h-4 w-4" />
             </Link>

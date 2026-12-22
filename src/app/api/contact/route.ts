@@ -1,9 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character] ?? character);
+
 export async function POST(request: NextRequest) {
   try {
-    const { name, email, company, message } = await request.json();
+    const body = await request.json();
+    const name = typeof body?.name === "string" ? body.name.trim() : "";
+    const email = typeof body?.email === "string" ? body.email.trim() : "";
+    const company = typeof body?.company === "string" ? body.company.trim() : "";
+    const message = typeof body?.message === "string" ? body.message.trim() : "";
+    if (!name || name.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || company.length > 160 || !message || message.length > 6000) {
+      return NextResponse.json({ success: false, error: "Please provide a valid name, email and message." }, { status: 400 });
+    }
 
     const recipient = "baalamurugan.sc@thedigitalmove.com";
     const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";
@@ -32,18 +41,18 @@ export async function POST(request: NextRequest) {
     });
 
     await transporter.sendMail({
-      from: `${name} <${smtpUser}>`,
+      from: `The Digital Move <${smtpUser}>`,
       to: recipient,
       replyTo: email,
       subject: `New inquiry from ${name} via The Digital Move`,
       html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #111827;">
           <h2 style="color: #2563EB;">New inquiry received</h2>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Company:</strong> ${company || "Not provided"}</p>
+          <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+          <p><strong>Company:</strong> ${escapeHtml(company || "Not provided")}</p>
           <p><strong>Message:</strong></p>
-          <p>${message}</p>
+          <p>${escapeHtml(message).replace(/\n/g, "<br />")}</p>
         </div>
       `,
     });

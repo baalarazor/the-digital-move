@@ -1,4 +1,4 @@
-export type QaEntry = { slug: string; name: string; headline: string; intro: string; risks?: string[]; coverage?: string[]; deliverables?: string; approach?: string; faqs?: { question: string; answer: string }[]; scope?: string; label?: string; challenge?: string; lessons?: string; kind?: string };
+export type QaEntry = { slug: string; name: string; headline: string; intro: string; risks?: string[]; coverage?: string[]; deliverables?: string; approach?: string; faqs?: { question: string; answer: string }[]; limitation?: string; label?: string; challenge?: string; lessons?: string; kind?: string };
 
 export const qaBase = "/quality-engineering";
 export const qaContact = `${qaBase}#qa-consultation`;
