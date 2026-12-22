@@ -757,8 +757,8 @@ export function TestimonialsSection({ locale }: LocaleProps) {
               <h3 className="mt-3 text-2xl font-semibold text-slate-900">{locale === "de" ? "Hallo, ich bin Baala Murugan" : "Hi, I&apos;m Baala Murugan"}</h3>
               <p className="mt-4 text-sm leading-8 text-slate-700">
                 {locale === "de"
-                  ? "Ich bin Software Quality Engineer und Automation Specialist mit über 9 Jahren Erfahrung in der Entwicklung skalierbarer Automatisierungslösungen und der Verbesserung der Softwarequalität für technologiegetriebene Unternehmen mit hohem Wachstum."
-                  : "I&apos;m a Software Quality Engineer and Automation Specialist with over 9 years of experience building scalable automation solutions and improving software quality for high-growth technology companies."}
+                ? "Ich bin Software Quality Engineer und Automation Specialist mit über 9 Jahren Erfahrung in der Entwicklung skalierbarer Automatisierungslösungen und der Verbesserung der Softwarequalität für technologiegetriebene Unternehmen mit hohem Wachstum."
+                : "I&apos;m a Software Quality Engineer and Automation Specialist with over 9 years of experience building scalable automation solutions and improving software quality for high-growth technology companies."}
               </p>
             </div>
             <div className="rounded-[2rem] border border-slate-200 bg-gradient-to-br from-blue-50 to-white p-8 shadow-sm">
@@ -943,8 +943,8 @@ export function ContactSection({ locale }: LocaleProps) {
             description={locale === "de" ? "Wir sind bereit, Ihren Automatisierungsplan, Website-Fahrplan und Integrationsplan zu erarbeiten, damit Ihr Unternehmen echten Schwung gewinnt." : "We’re ready to scope your automation roadmap, website development plan, and systems integration strategy for measurable business momentum."}
           />
           <div className="mt-8 space-y-4 text-sm text-slate-700">
-            <a href="mailto:scbaala@gmail.com" className="flex items-center transition hover:text-blue-600">
-              <FileText className="mr-3 h-5 w-5 text-blue-600" /> scbaala@gmail.com
+            <a href="mailto:baalamurugan.sc@thedigitalmove.com" className="flex items-center transition hover:text-blue-600">
+              <FileText className="mr-3 h-5 w-5 text-blue-600" /> baalamurugan.sc@thedigitalmove.com
             </a>
             <a href="https://www.linkedin.com/in/baala-murugan/" target="_blank" rel="noreferrer" className="flex items-center transition hover:text-blue-600">
               <ShieldCheck className="mr-3 h-5 w-5 text-blue-600" /> LinkedIn: baala-murugan
@@ -993,11 +993,11 @@ export function FooterSection({ locale }: LocaleProps) {
       <div className="mx-auto flex max-w-7xl flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-xl font-semibold text-slate-950">The Digital Move</p>
-          <p className="mt-2 text-sm text-slate-600">{locale === "de" ? "Unternehmen dabei unterstützen, von manuellen Abläufen zu intelligenter Automatisierung zu kommen." : "Helping businesses move from manual operations to intelligent automation."}</p>
+          <p className="mt-2 text-sm text-slate-600">{locale === "de" ? "Unternehmen dabei unterstützen, von manuellen Abläufen zu intelligenter Automatisierung zu kommen." : "Software testing, reliable automation and thoughtful AI-assisted quality engineering."}</p>
         </div>
         <div className="flex flex-wrap gap-6 text-sm text-slate-600">
           <Link href="/services" className="transition hover:text-blue-600">{locale === "de" ? "Leistungen" : "Services"}</Link>
-          <Link href="#contact" className="transition hover:text-blue-600">{locale === "de" ? "Kontakt" : "Contact"}</Link>
+          <Link href={locale === "de" ? "/#contact" : "/quality-engineering#qa-consultation"} className="transition hover:text-blue-600">{locale === "de" ? "Kontakt" : "Discuss QA"}</Link>
           <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" className="transition hover:text-blue-600">LinkedIn</a>
           <a href="https://github.com" target="_blank" rel="noreferrer" className="transition hover:text-blue-600">GitHub</a>
         </div>

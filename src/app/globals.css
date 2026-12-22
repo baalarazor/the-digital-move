@@ -35,7 +35,7 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-inter), "Segoe UI", Arial, Helvetica, sans-serif;
   letter-spacing: -0.02em;
 }
 

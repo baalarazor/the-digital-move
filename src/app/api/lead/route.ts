@@ -41,7 +41,7 @@ function generateICS(data: {
   const now = new Date();
   const dtStamp = now.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
   const uid = `tdm-${Date.now()}@thedigitalmove.com`;
-  const ownerEmail = process.env.OWNER_EMAIL ?? "scbaala@gmail.com";
+  const ownerEmail = "baalamurugan.sc@thedigitalmove.com";
 
   return [
     "BEGIN:VCALENDAR",
@@ -115,7 +115,7 @@ async function sendWebsitePlanEmail(data: Record<string, unknown>): Promise<void
   const smtpHost = process.env.SMTP_HOST;
   const smtpUser = process.env.SMTP_USER;
   const smtpPass = process.env.SMTP_PASS;
-  const ownerEmail = process.env.OWNER_EMAIL ?? "scbaala@gmail.com";
+  const ownerEmail = "baalamurugan.sc@thedigitalmove.com";
 
   if (!smtpHost || !smtpUser || !smtpPass) {
     console.warn("SMTP not configured — skipping website plan email");
@@ -174,7 +174,7 @@ async function sendCalendarEmail(data: {
   const smtpHost = process.env.SMTP_HOST;
   const smtpUser = process.env.SMTP_USER;
   const smtpPass = process.env.SMTP_PASS;
-  const ownerEmail = process.env.OWNER_EMAIL ?? "scbaala@gmail.com";
+  const ownerEmail = "baalamurugan.sc@thedigitalmove.com";
 
   if (!smtpHost || !smtpUser || !smtpPass) {
     console.warn("SMTP not configured — skipping calendar email");
@@ -235,7 +235,7 @@ What to expect:
 - No obligation, no sales pressure
 - Practical ideas tailored to your specific situation
 
-If you have any questions in the meantime, reply to this email or reach us at scbaala@gmail.com.
+If you have any questions in the meantime, reply to this email or reach us at baalamurugan.sc@thedigitalmove.com.
 
 Looking forward to speaking with you!
 

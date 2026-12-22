@@ -4,8 +4,8 @@ export function StructuredData() {
     "@type": "Organization",
     "name": "The Digital Move",
     "url": "https://thedigitalmove.com",
-    "description": "The Digital Move helps businesses move from manual operations to intelligent automation with AI, workflow automation, custom software, and modern websites.",
-    "email": "scbaala@gmail.com",
+    "description": "The Digital Move is a Berlin-based AI-powered technology and quality engineering partner serving German and European businesses.",
+    "email": "baalamurugan.sc@thedigitalmove.com",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Berlin",
@@ -34,7 +34,7 @@ export function StructuredData() {
     "@type": "LocalBusiness",
     "name": "The Digital Move",
     "image": "https://thedigitalmove.com/og-image.svg",
-    "description": "AI automation and workflow automation company in Berlin providing digital transformation services",
+    "description": "Managed quality engineering, software testing, AI automation, digital development and system integration in Berlin and Europe",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Berlin",
@@ -43,10 +43,10 @@ export function StructuredData() {
     },
     "url": "https://thedigitalmove.com",
     "telephone": "+49 175 5017453",
-    "email": "scbaala@gmail.com",
+    "email": "baalamurugan.sc@thedigitalmove.com",
     "priceRange": "€€",
     "areaServed": ["Berlin", "Germany", "Europe"],
-    "serviceType": ["AI Automation", "Workflow Automation", "Software Development", "Digital Transformation"],
+    "serviceType": ["Quality Engineering", "Software Testing", "AI Automation", "Business Process Automation", "Digital Development", "System Integration"],
   };
 
   const serviceSchema = {

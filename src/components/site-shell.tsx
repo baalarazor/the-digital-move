@@ -11,6 +11,7 @@ import {
   TrustSection,
 } from "@/components/home-above-fold";
 import { healthcareNavItems } from "@/lib/healthcare";
+import { QaHomeIntro } from "@/components/quality-engineering/qa-home-intro";
 
 const AboutSection = dynamic(() => import("@/components/sections").then((mod) => mod.AboutSection));
 const BlogSection = dynamic(() => import("@/components/sections").then((mod) => mod.BlogSection));
@@ -74,12 +75,14 @@ export function SiteShell() {
     ? [
         { label: "Start", href: "/" },
         { label: "Leistungen", href: "/services" },
+        { label: "Quality Engineering", href: "/de/quality-engineering" },
         { label: "Lösungen", href: "/solutions" },
         { label: "Branchen", href: "/industries" },
       ]
     : [
         { label: "Home", href: "/" },
         { label: "Services", href: "/services" },
+        { label: "Quality Engineering", href: "/quality-engineering" },
         { label: "Solutions", href: "/solutions" },
         { label: "Industries", href: "/industries" },
       ];
@@ -255,7 +258,7 @@ export function SiteShell() {
             <a href="https://wa.me/491755017453" target="_blank" rel="noreferrer" className="hidden rounded-full border border-emerald-500 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-500/20 sm:inline-flex">
               WhatsApp
             </a>
-            <Link href="/#contact" className="hidden rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700 sm:inline-flex">
+            <Link href={locale === "en" ? "/quality-engineering#qa-consultation" : "/#contact"} className="hidden rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700 sm:inline-flex">
               {locale === "de" ? "Gespräch vereinbaren" : "Start Our Conversation"}
             </Link>
             <button
@@ -302,18 +305,20 @@ export function SiteShell() {
       </header>
 
       <main id="home">
-        <HeroSection locale={locale} />
-        <FounderLinkSection />
-        <TrustSection locale={locale} />
-        <AboutSection locale={locale} />
-        <ServicesSection locale={locale} />
-        <IndustriesSection locale={locale} />
-        <WhyChooseUsSection locale={locale} />
-        <ProcessSection locale={locale} />
-        <BlogSection locale={locale} />
-        <FAQSection locale={locale} />
-        <CTASection locale={locale} />
-        <ContactSection locale={locale} />
+        {locale === "en" ? <QaHomeIntro /> : <>
+          <HeroSection locale={locale} />
+          <FounderLinkSection />
+          <TrustSection locale={locale} />
+          <AboutSection locale={locale} />
+          <ServicesSection locale={locale} />
+          <IndustriesSection locale={locale} />
+          <WhyChooseUsSection locale={locale} />
+          <ProcessSection locale={locale} />
+          <BlogSection locale={locale} />
+          <FAQSection locale={locale} />
+          <CTASection locale={locale} />
+          <ContactSection locale={locale} />
+        </>}
       </main>
 
       <FooterSection locale={locale} />

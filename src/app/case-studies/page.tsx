@@ -7,7 +7,7 @@ import { buildBreadcrumbSchema } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Case Studies | Digital Growth Results | The Digital Move",
   description:
-    "Case-study style breakdowns of website development, SEO and automation initiatives designed for measurable business outcomes.",
+    "Evidence-led case-study frameworks for quality engineering, software testing, AI automation and digital development.",
   alternates: { canonical: "https://thedigitalmove.com/case-studies" },
 };
 
@@ -48,9 +48,9 @@ export default function CaseStudiesPage() {
         </nav>
 
         <section className="mt-6 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-          <h1 className="text-4xl font-semibold tracking-tight text-slate-950">Case Studies: Strategy to Execution to Business Impact</h1>
+          <h1 className="text-4xl font-semibold tracking-tight text-slate-950">Case Studies and Delivery Patterns</h1>
           <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-600">
-            These case-study frameworks explain how digital architecture decisions connect to organic growth and lead generation outcomes.
+            We do not publish invented customer logos, testimonials or client results. These frameworks explain the types of delivery questions we would investigate and the evidence we would expect to collect in a client-approved case study.
           </p>
         </section>
 

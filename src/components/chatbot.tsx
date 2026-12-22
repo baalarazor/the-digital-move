@@ -192,7 +192,7 @@ export function Chatbot() {
       return `Pricing really depends on scope${collectedName ? `, ${collectedName.split(" ")[0]}` : ""} — we don't have a fixed price list. The best way is a short conversation where I can understand your specific needs. Would you be open to that?`;
 
     if (/contact|email|phone|reach you|get in touch|call you|i want to call|give me.*number|your number|phone number/.test(n))
-      return "You can call or WhatsApp us at +49 175 5017453, or email scbaala@gmail.com. You're also welcome to book a time directly below and we'll call you! 📞";
+      return "You can call or WhatsApp us at +49 175 5017453, or email baalamurugan.sc@thedigitalmove.com. You're also welcome to book a time directly below and we'll call you! 📞";
 
     // Contextual follow-ups — "who can do it?", "can you do it?", "how does it work?"
     if (/^(who (can|will|does|would)|can you|could you|do you|will you|are you able|you guys|your team)\b/.test(n) ||

@@ -57,12 +57,14 @@ export function SiteHeader({ locale, setLocale }: SiteHeaderProps) {
     ? [
         { label: "Start", href: "/" },
         { label: "Leistungen", href: "/services" },
+        { label: "Quality Engineering", href: "/de/quality-engineering" },
         { label: "Lösungen", href: "/solutions" },
         { label: "Branchen", href: "/industries" },
       ]
     : [
         { label: "Home", href: "/" },
         { label: "Services", href: "/services" },
+        { label: "Quality Engineering", href: "/quality-engineering" },
         { label: "Solutions", href: "/solutions" },
         { label: "Industries", href: "/industries" },
       ];

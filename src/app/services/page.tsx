@@ -36,6 +36,11 @@ export const metadata: Metadata = {
 
 const serviceItems = [
   {
+    title: "Quality Engineering",
+    description: "Managed QA lifecycle, software testing, AI-assisted quality engineering and release readiness for German and European product teams.",
+    href: "/quality-engineering",
+  },
+  {
     title: "AI Automation",
     description: "Intelligent automation that reduces manual work, speeds decision making, and powers digital assistants.",
     href: "/services/ai-automation",

@@ -8,7 +8,7 @@ import { industryNodes } from "@/lib/seo-ecosystem";
 export const metadata: Metadata = {
   title: "Industries We Support in Germany | The Digital Move",
   description:
-    "Industry-specific website development, SEO and AI automation solutions for healthcare, legal, hospitality, retail and professional service businesses across Germany.",
+    "Industry-specific quality engineering, software testing, AI automation and digital development for SaaS, fintech, e-commerce, mobile and enterprise businesses across Germany and Europe.",
   alternates: { canonical: "https://thedigitalmove.com/industries" },
   openGraph: {
     title: "Industry Solutions | The Digital Move",
@@ -56,10 +56,11 @@ export default function IndustriesHubPage() {
         </nav>
 
         <section className="mt-6 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
-          <h1 className="text-4xl font-semibold tracking-tight text-slate-950">Industry-Specific Digital Solutions for German Businesses</h1>
+          <h1 className="text-4xl font-semibold tracking-tight text-slate-950">Technology and Quality Engineering for German Businesses</h1>
           <p className="mt-4 max-w-4xl text-lg leading-8 text-slate-600">
-            Every industry has different trust factors, search behavior and conversion friction. We build service architecture and content systems that match how your market actually evaluates providers.
+            Every product category has different risk, delivery and quality needs. We adapt testing, automation and digital development to how your organisation builds, releases and serves customers.
           </p>
+          <div className="mt-6 flex flex-wrap gap-2">{["SaaS", "Fintech", "E-commerce", "Mobile Applications", "Enterprise Software"].map((item) => <span key={item} className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700">{item}</span>)}</div>
         </section>
 
         <section className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">

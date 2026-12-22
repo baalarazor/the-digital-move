@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import "./globals.css";
 import { StructuredData } from "./structured-data";
+import { DeferredAnalytics } from "@/components/deferred-analytics";
 
 export const metadata: Metadata = {
-  title: "The Digital Move | Website Development, AI Automation & SEO in Berlin",
-  description: "The Digital Move helps Berlin and German SMEs grow with modern websites, AI chatbots, workflow automation, SEO services, business automation, and digital transformation.",
+  title: "The Digital Move | Quality Engineering, AI Automation and Digital Development",
+  description: "The Digital Move is a Berlin-based AI-powered technology and quality engineering partner for German and European businesses.",
   keywords: [
     "website development Berlin",
     "AI automation Berlin",
+    "quality engineering Germany",
+    "managed QA outsourcing",
+    "software testing Berlin",
     "SEO agency Berlin",
     "business automation Germany",
     "AI chatbot Germany",
@@ -27,8 +30,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "The Digital Move | AI Automation & Website Development in Berlin",
-    description: "Helping businesses modernize their website, automate workflows, and attract more leads from Google search.",
+    title: "The Digital Move | Quality Engineering, AI and Digital Development",
+    description: "Managed quality engineering, AI automation, digital development and system integration for German and European businesses.",
     url: "https://thedigitalmove.com",
     siteName: "The Digital Move",
     locale: "en_US",
@@ -37,8 +40,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Digital Move | AI Automation & SEO in Berlin",
-    description: "Modern websites, AI chatbots, workflow automation, and SEO for ambitious small and medium businesses.",
+    title: "The Digital Move | Quality Engineering, AI and Digital Development",
+    description: "Managed QA, software testing, AI automation and digital development for ambitious businesses.",
     images: ["/og-image.svg"],
   },
   robots: {
@@ -59,11 +62,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body className="min-h-full bg-[linear-gradient(180deg,_#fbf7f0_0%,_#f5efe7_100%)] text-slate-950">
-        {/* Google Analytics (gtag.js) - uses NEXT_PUBLIC_GA_ID if set, otherwise falls back to provided ID */}
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID ?? "G-ES538VSWD8"}`} strategy="lazyOnload" />
-        <Script id="gtag-init" strategy="lazyOnload">
-          {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${process.env.NEXT_PUBLIC_GA_ID ?? "G-ES538VSWD8"}');`}
-        </Script>
+        <DeferredAnalytics measurementId={process.env.NEXT_PUBLIC_GA_ID ?? "G-ES538VSWD8"} />
         {children}
         <StructuredData />
       </body>

@@ -123,7 +123,7 @@ async function sendLeadEmail(lead: {
   const smtpUser = process.env.SMTP_USER;
   const smtpPass = process.env.SMTP_PASS;
   const smtpPort = Number(process.env.SMTP_PORT ?? 587);
-  const recipient = process.env.BUSINESS_HEALTH_NOTIFY_EMAIL ?? "scbaala@gmail.com";
+  const recipient = "baalamurugan.sc@thedigitalmove.com";
 
   if (!smtpHost || !smtpUser || !smtpPass) {
     throw new Error("Email is not configured. Please set SMTP_HOST, SMTP_USER and SMTP_PASS.");

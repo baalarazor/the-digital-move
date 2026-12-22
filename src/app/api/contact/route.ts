@@ -5,7 +5,7 @@ export async function POST(request: NextRequest) {
   try {
     const { name, email, company, message } = await request.json();
 
-    const recipient = process.env.CONTACT_TO_EMAIL || "scbaala@gmail.com";
+    const recipient = "baalamurugan.sc@thedigitalmove.com";
     const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";
     const smtpPort = Number(process.env.SMTP_PORT || 587);
     const smtpUser = process.env.SMTP_USER;
@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: "We could not send your inquiry right now. Please email us directly at scbaala@gmail.com.",
+        error: "We could not send your inquiry right now. Please email us directly at baalamurugan.sc@thedigitalmove.com.",
       },
       { status: 500 }
     );
