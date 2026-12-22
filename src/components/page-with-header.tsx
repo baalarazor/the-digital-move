@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
+import { FooterSection } from "@/components/sections";
 
 type PageWithHeaderProps = {
   children: React.ReactNode;
@@ -24,6 +25,7 @@ export function PageWithHeader({ children }: PageWithHeaderProps) {
     <div className="min-h-screen bg-white text-slate-900">
       <SiteHeader locale={locale} setLocale={setLocale} />
       {children}
+      <FooterSection locale={locale} />
     </div>
   );
 }

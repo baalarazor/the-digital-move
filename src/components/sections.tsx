@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { BrandLogo } from "@/components/brand-logo";
 
 type SectionHeadingProps = {
   eyebrow: string;
@@ -989,25 +990,24 @@ export function ContactSection({ locale }: LocaleProps) {
 
 export function FooterSection({ locale }: LocaleProps) {
   return (
-    <footer className="border-t border-slate-200 bg-white px-6 py-12 sm:px-8 lg:px-10">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+    <footer className="border-t border-slate-200 bg-slate-50 px-5 pb-36 pt-12 text-slate-700 sm:px-8 lg:px-10">
+      <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div>
-          <p className="text-xl font-semibold text-slate-950">The Digital Move</p>
-          <p className="mt-2 text-sm text-slate-600">{locale === "de" ? "Unternehmen dabei unterstützen, von manuellen Abläufen zu intelligenter Automatisierung zu kommen." : "Software testing, reliable automation and thoughtful AI-assisted quality engineering."}</p>
+          <BrandLogo size={80} />
+          <p className="mt-4 max-w-md text-base leading-7 text-slate-700">{locale === "de" ? "Qualitätssicherung, zuverlässige Automatisierung und durchdachte digitale Lösungen." : "Software testing, reliable automation and thoughtful AI-assisted quality engineering."}</p>
+          <a href="mailto:baalamurugan.sc@thedigitalmove.com" className="mt-4 inline-block break-all font-medium text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900">baalamurugan.sc@thedigitalmove.com</a>
         </div>
-        <div className="flex flex-wrap gap-6 text-sm text-slate-600">
-          <Link href="/services" className="transition hover:text-blue-600">{locale === "de" ? "Leistungen" : "Services"}</Link>
-          <Link href={locale === "de" ? "/#contact" : "/quality-engineering#qa-consultation"} className="transition hover:text-blue-600">{locale === "de" ? "Kontakt" : "Discuss QA"}</Link>
-          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" className="transition hover:text-blue-600">LinkedIn</a>
-          <a href="https://github.com" target="_blank" rel="noreferrer" className="transition hover:text-blue-600">GitHub</a>
-        </div>
+        <nav aria-label="Footer" className="grid grid-cols-2 content-start gap-x-6 gap-y-4 text-sm font-medium sm:text-base">
+          <Link href="/quality-engineering" className="hover:text-blue-700">Quality Engineering</Link>
+          <Link href="/services" className="hover:text-blue-700">{locale === "de" ? "Leistungen" : "Services"}</Link>
+          <Link href={locale === "de" ? "/#contact" : "/quality-engineering#qa-consultation"} className="hover:text-blue-700">{locale === "de" ? "Kontakt" : "Discuss QA"}</Link>
+          <a href="https://www.linkedin.com/company/135328133/" target="_blank" rel="noreferrer" className="hover:text-blue-700">LinkedIn</a>
+        </nav>
       </div>
-      <div className="mx-auto mt-8 flex max-w-7xl flex-col gap-3 border-t border-slate-200 pt-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-        <p>© The Digital Move. All rights reserved.</p>
-        <div className="flex gap-4">
-          <Link href="/privacy" className="transition hover:text-blue-600">{locale === "de" ? "Datenschutz" : "Privacy Policy"}</Link>
-          <Link href="/terms" className="transition hover:text-blue-600">{locale === "de" ? "Nutzungsbedingungen" : "Terms"}</Link>
-        </div>
+      <div className="mx-auto mt-10 flex max-w-7xl flex-wrap gap-x-6 gap-y-3 border-t border-slate-200 pt-6 text-sm text-slate-600">
+        <p>© {new Date().getFullYear()} The Digital Move. All rights reserved.</p>
+        <Link href="/privacy" className="hover:text-blue-700">{locale === "de" ? "Datenschutz" : "Privacy Policy"}</Link>
+        <Link href="/terms" className="hover:text-blue-700">{locale === "de" ? "Nutzungsbedingungen" : "Terms"}</Link>
       </div>
     </footer>
   );

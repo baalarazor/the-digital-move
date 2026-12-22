@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { healthcareNavItems } from "@/lib/healthcare";
+import { BrandLogo } from "@/components/brand-logo";
 
 type Locale = "en" | "de";
 
@@ -163,11 +164,9 @@ export function SiteHeader({ locale, setLocale }: SiteHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-8 lg:px-10">
-        <Link href="/" className="text-lg font-semibold tracking-tight text-slate-950">
-          The Digital Move
-        </Link>
-        <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2 sm:px-8 lg:px-10">
+        <BrandLogo />
+        <nav className="hidden items-center gap-4 text-sm font-medium text-slate-600 xl:flex">
           {primaryNavItems.map((item) => (
             <Link key={item.label} href={item.href} className="transition hover:text-blue-600">
               {item.label}
@@ -197,7 +196,7 @@ export function SiteHeader({ locale, setLocale }: SiteHeaderProps) {
             </div>
           </div>
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2">
           <div className="flex rounded-full border border-slate-200 bg-white p-1 shadow-sm">
             <button
               onClick={() => handleLocaleChange("en")}
@@ -212,15 +211,15 @@ export function SiteHeader({ locale, setLocale }: SiteHeaderProps) {
               DE
             </button>
           </div>
-          <a href="https://wa.me/491755017453" target="_blank" rel="noreferrer" className="hidden rounded-full border border-emerald-500 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-500/20 sm:inline-flex">
+          <a href="https://wa.me/491755017453" target="_blank" rel="noreferrer" className="hidden rounded-full border border-emerald-500 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-500/20 2xl:inline-flex">
             WhatsApp
           </a>
-          <Link href="/website-plans#lead-form" className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-blue-600 to-cyan-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl sm:inline-flex">
+          <Link href={locale === "de" ? "/#contact" : "/quality-engineering#qa-consultation"} className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-blue-600 to-cyan-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl 2xl:inline-flex">
             {locale === "de" ? "Gespräch vereinbaren" : "Start Our Conversation"}
             <ArrowRight className="h-4 w-4" />
           </Link>
           <button
-            className="rounded-full border border-slate-200 p-2 text-slate-700 md:hidden"
+            className="rounded-full border border-slate-200 p-2 text-slate-700 xl:hidden"
             onClick={() => setMobileMenuOpen((open) => !open)}
             aria-label="Open navigation menu"
           >
@@ -229,7 +228,7 @@ export function SiteHeader({ locale, setLocale }: SiteHeaderProps) {
         </div>
       </div>
       {mobileMenuOpen ? (
-        <div className="border-t border-slate-200 bg-white/95 px-6 py-4 backdrop-blur md:hidden">
+        <div className="border-t border-slate-200 bg-white/95 px-6 py-4 backdrop-blur xl:hidden">
           <div className="flex flex-col gap-3 text-sm font-medium text-slate-700">
             {primaryNavItems.map((item) => (
               <Link key={item.label} href={item.href} onClick={() => setMobileMenuOpen(false)}>
@@ -257,7 +256,7 @@ export function SiteHeader({ locale, setLocale }: SiteHeaderProps) {
             <a href="https://wa.me/491755017453" target="_blank" rel="noreferrer" onClick={() => setMobileMenuOpen(false)} className="text-emerald-700">
               WhatsApp
             </a>
-            <Link href="/website-plans#lead-form" onClick={() => setMobileMenuOpen(false)} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-600/20">
+            <Link href={locale === "de" ? "/#contact" : "/quality-engineering#qa-consultation"} onClick={() => setMobileMenuOpen(false)} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-600/20">
               {locale === "de" ? "Gespräch vereinbaren" : "Start Our Conversation"}
               <ArrowRight className="h-4 w-4" />
             </Link>
